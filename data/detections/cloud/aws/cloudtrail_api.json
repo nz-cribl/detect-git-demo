@@ -1,0 +1,29 @@
+[
+  {
+    "id": "aws_root_console_login",
+    "name": "AWS root account console login",
+    "condition": "metadata.product.name == \"CloudTrail\" and class_uid == 3002 and activity_name == \"Logon\" and user.type == \"Admin\" and user.name == \"Root\"",
+    "emit": {
+      "severity_id": 4,
+      "message": "The AWS root account signed in to the console."
+    }
+  },
+  {
+    "id": "aws_cloudtrail_stopped",
+    "name": "AWS CloudTrail logging stopped or deleted",
+    "condition": "metadata.product.name == \"CloudTrail\" and class_uid == 6003 and (api.operation == \"StopLogging\" or api.operation == \"DeleteTrail\")",
+    "emit": {
+      "severity_id": 5,
+      "message": "CloudTrail logging was stopped or a trail was deleted, which can hide attacker activity."
+    }
+  },
+  {
+    "id": "aws_s3_public_access_block_removed",
+    "name": "AWS S3 public access block removed",
+    "condition": "metadata.product.name == \"CloudTrail\" and class_uid == 6003 and api.operation == \"DeleteBucketPublicAccessBlock\"",
+    "emit": {
+      "severity_id": 4,
+      "message": "The public access block was removed from an S3 bucket."
+    }
+  }
+]

@@ -1,0 +1,15 @@
+# Scheduled query rule: counts failed OCSF Authentication events per source IP.
+id: brute_force_by_source_ip
+name: Brute force - many failed logons from one source
+rule_type: scheduled_query
+correlation:
+  query: |
+    dataset="ocsf"
+    | where class_uid == 3002 and status == "Failure"
+    | summarize failures = count(), users = dcount(user.name) by src_ip = src_endpoint.ip
+    | where failures >= 10
+  schedule: "*/5 * * * *"
+  lookback: 15m
+emit:
+  severity_id: 4
+  message: Ten or more failed logons came from one source IP within 15 minutes.

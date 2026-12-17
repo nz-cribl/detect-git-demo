@@ -1,0 +1,7 @@
+# OCSF Authentication (class_uid 3002)
+id: okta_failed_sign_in
+name: Okta failed sign-in
+condition: metadata.product.name == "Okta" and activity_name == "Logon" and status == "Failure"
+emit:
+  severity_id: 2
+  message: An Okta sign-in failed.

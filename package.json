@@ -1,0 +1,7 @@
+{
+  "name": "detect-git-demo",
+  "version": "1.0.0",
+  "description": "Sample OCSF detection rules for demoing Cribl Detect's Git rule source.",
+  "author": "Nate Zemanek",
+  "criblDetect": { "ruleSource": 1 }
+}

@@ -1,0 +1,7 @@
+# OCSF Account Change (class_uid 3001) - MFA factor removed/reset
+id: okta_mfa_factor_reset
+name: Okta MFA factor reset
+condition: metadata.product.name == "Okta" and class_uid == 3001 and activity_name == "MFA Factor Disable"
+emit:
+  severity_id: 3
+  message: An Okta user's MFA factor was reset or disabled.

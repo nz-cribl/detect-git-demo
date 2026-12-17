@@ -1,0 +1,20 @@
+# OCSF Account Change (class_uid 3001) from Windows Security events.
+# Demonstrates the { version, defaults, rules } shape: every rule below
+# inherits the emit block from defaults.
+version: 1
+defaults:
+  emit:
+    severity_id: 3
+    message: A Windows account change was detected.
+rules:
+  - id: win_user_added_to_admin_group
+    name: Windows user added to privileged group
+    condition: metadata.product.name == "Microsoft Windows" and class_uid == 3001 and activity_name == "Attach Policy" and (group.name == "Administrators" or group.name == "Domain Admins" or group.name == "Enterprise Admins")
+
+  - id: win_account_created
+    name: Windows local account created
+    condition: metadata.product.name == "Microsoft Windows" and class_uid == 3001 and activity_name == "Create"
+
+  - id: win_account_enabled
+    name: Windows account enabled
+    condition: metadata.product.name == "Microsoft Windows" and class_uid == 3001 and activity_name == "Enable"

@@ -1,0 +1,22 @@
+# OCSF Process Activity (class_uid 1007).
+# Demonstrates multiple YAML documents in one file, separated by ---.
+id: office_spawns_shell
+name: Office application spawned a command shell
+condition: class_uid == 1007 and activity_name == "Launch" and (actor.process.name == "WINWORD.EXE" or actor.process.name == "EXCEL.EXE" or actor.process.name == "POWERPNT.EXE" or actor.process.name == "OUTLOOK.EXE") and (process.name == "cmd.exe" or process.name == "powershell.exe" or process.name == "pwsh.exe" or process.name == "wscript.exe" or process.name == "mshta.exe")
+emit:
+  severity_id: 4
+  message: A Microsoft Office application launched a shell or script host, a common sign of a malicious macro.
+---
+id: lolbin_certutil
+name: certutil.exe execution
+condition: class_uid == 1007 and activity_name == "Launch" and process.name == "certutil.exe"
+emit:
+  severity_id: 3
+  message: certutil.exe was launched; it is often abused to download or decode payloads.
+---
+id: psexec_service_launch
+name: PsExec service process launched
+condition: class_uid == 1007 and activity_name == "Launch" and process.name == "PSEXESVC.exe"
+emit:
+  severity_id: 3
+  message: The PsExec service started on this host, which indicates remote execution.
